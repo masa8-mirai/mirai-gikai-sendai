@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みらい議会＠仙台市</title>
+<meta name="description" content="仙台市議会の議案・審議結果・一般質問を、公式資料をもとに分かりやすくまとめたサイトです。">
+<style>
+:root{--main:#0f4c5c;--main2:#0f5f75;--accent:#8a5a00;--bg:#f7f5ef;--card:#fff;--text:#1c1c1e;--muted:#3d3d42;--border:#8a8272;--focus:#7a5200}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:#064d8f;text-underline-offset:.15em;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:.15em}
+button,input,select{font:inherit}
+button{min-height:48px;min-width:48px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.tabs button[aria-selected="true"]:focus-visible,.toggle button[aria-pressed="true"]:focus-visible{outline:3px solid #fff;outline-offset:-6px;box-shadow:0 0 0 3px var(--focus)}
+header{background:var(--main);color:#fff;padding:14px 16px}
+header .t{font-size:1.25rem;font-weight:700;margin:0}
+header .s{font-size:.875rem;margin:.15rem 0 0}
+.hero{position:relative;margin:0}
+.hero img{width:100%;height:220px;object-fit:cover;display:block}
+.hero .cap{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);color:#fff;font-size:.8125rem;padding:4px 8px;border-radius:6px}
+main{max-width:60rem;margin:0 auto;padding:1rem}
+h1{font-size:1.5rem;line-height:1.4;margin:.5rem 0}
+.lead{color:var(--muted);font-size:1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{border:2px solid var(--main);background:#fff;color:var(--main);border-radius:999px;padding:8px 16px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--main);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.controls label{font-weight:700}
+.controls input[type="search"]{flex:1 1 14rem;min-width:min(100%,14rem);min-height:48px;padding:10px 12px;border:2px solid var(--border);border-radius:10px;background:#fff;color:var(--text)}
+.controls select{min-height:48px;padding:10px;border:2px solid var(--border);border-radius:10px;background:#fff;color:var(--text);max-width:100%}
+.toggle{display:flex;border:2px solid var(--main);border-radius:999px;overflow:hidden}
+.toggle button{border:0;background:#fff;color:var(--main);padding:8px 16px;font-weight:700}
+.toggle button[aria-pressed="true"]{background:var(--main);color:#fff}
+.count{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 6px;font-size:1.125rem;line-height:1.5;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.875rem}
+.meta a{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
+.badge{display:inline-block;border:2px solid var(--main2);color:var(--main);border-radius:999px;padding:2px 10px;font-size:.875rem;font-weight:700;margin:2px 6px 2px 0;background:#fff}
+.badge.result{border-color:var(--accent);color:#6b4700;background:#fff8e6}
+ul.items{margin:8px 0;padding-left:20px}
+.note{background:#fff8e6;border:2px solid #8a6d1f;border-radius:12px;padding:12px 16px;font-size:1rem}
+footer{max-width:60rem;margin:1.5rem auto;padding:1rem;color:var(--muted);font-size:.875rem;border-top:2px solid var(--border)}
+.card h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;display:inline-block;padding:4px 0}
+.card h3 a:hover{text-decoration:underline}
+.backlink{display:inline-flex;align-items:center;min-height:48px;margin:8px 0;font-weight:700;padding:6px 4px}
+.detail h1{font-size:1.375rem;margin:8px 0;overflow-wrap:anywhere}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip:auto;background:#fff;color:#064d8f;padding:12px 16px;z-index:100;font-weight:700;border:3px solid var(--focus)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media (forced-colors:active){.badge,.card,.note,.tabs button,.toggle{border:2px solid CanvasText}.tabs button[aria-selected="true"],.toggle button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header><p class="t">みらい議会＠仙台市</p><p class="s">仙台市議会を、みんなが触れやすく</p></header>
+<figure class="hero"><img src="img/hero.webp" alt=""><figcaption class="cap">AIが生成した画像です</figcaption></figure>
+<main id="main" tabindex="-1" aria-label="本文">
+<div id="billDetail"></div>
+<div id="listView">
+<h1>仙台市議会の議案と質問</h1>
+<p class="lead">仙台市議会公式サイトの資料をもとに、令和8年の全4会期（第1回〜第4回定例会、臨時会なし）の議案・審議結果と代表質疑・一般質問の項目を、タブで切り替えて追えるようにまとめています。議員定数は55人、名簿掲載は54人です（令和8年9月1日現在）。賛否は公式に会派別で公表されている範囲のみで、議員個人別の賛否は公表されていません。第4回定例会（12月3日〜18日）は2026年12月20日時点で会議結果・会派別賛否が未公表のため、意見書第14号以外は「未定」として掲載しています。議員や質問への評価・点数付けはしていません。</p>
+<div id="sessionPanel" role="tabpanel" aria-labelledby="sessionTab0" tabindex="0">
+<div id="sessionNote"></div>
+<div class="tabs" id="sessionTabs" role="tablist" aria-label="会期を選ぶ"></div>
+<div class="controls">
+  <div class="toggle" role="group" aria-label="表示切替">
+    <button id="modeEasy" aria-pressed="true">やさしい版</button>
+    <button id="modeHard" aria-pressed="false">詳しい版</button>
+  </div>
+  <label for="q">検索</label><input type="search" id="q" placeholder="議案・議員名・キーワード" aria-describedby="searchHelp"><span id="searchHelp" class="meta">入力すると議案と一般質問を絞り込みます</span>
+</div>
+<section aria-labelledby="billsHeading"><h2 id="billsHeading">議案・審議結果</h2>
+<p class="count" id="billCount" role="status" aria-live="polite"></p>
+<div id="bills"></div></section>
+<section aria-labelledby="questionsHeading"><h2 id="questionsHeading">一般質問</h2>
+<div class="controls">
+  <label for="qtype">質問の種類</label><select id="qtype">
+    <option value="">質問すべて</option>
+    <option value="一般質問">一般質問</option>
+  </select>
+</div>
+<p class="count" id="qCount" role="status" aria-live="polite"></p>
+<div id="questions"></div></section>
+</div>
+</div>
+<section class="card" id="about" aria-labelledby="aboutHeading"><h2 id="aboutHeading">このサイトについて</h2>
+<p>「みらい議会＠仙台市」は、仙台市議会公式サイトの資料をもとに、個人が非公式に運営するサイトです。チームみらいの公式サイトではありません。AIインタビュー等のAI機能は提供していません。</p>
+<h3>利用規約</h3>
+<p>本サイトは個人が非公式に運営するもので、チームみらいの公式サイトではありません。AIインタビュー等のAI機能は提供していません。掲載内容は公式資料の要約であり、正確さは公式資料が優先します。誤りを見つけたら公式資料をご確認のうえ、<a href="https://github.com/masa8-mirai/mirai-gikai-sendai/issues" target="_blank" rel="noopener">このサイトのリポジトリ（GitHub Issues・外部リンク・新しいタブで開きます）</a>へお知らせください。</p>
+<h3>プライバシーポリシー</h3>
+<p>本サイトは個人が非公式に運営するもので、チームみらいの公式サイトではありません。AIインタビュー等のAI機能は提供しておらず、AIインタビュー等を通じて意見や個人情報を集めることもありません。このサイトは閲覧者の個人情報を収集しません（アクセス解析・会員登録なし）。</p></section>
+</main>
+<footer>
+<p>出典：仙台市議会公式サイト（各項目のリンク先）。個人が非公式に運営しています。</p>
+<p>最終更新日：2026年12月20日</p>
+<p>次回更新予定日：2026年12月27日（毎週確認）</p>
+<p><a href="https://github.com/masa8-mirai/mirai-gikai-sendai">ソースコード（GitHub）</a>（AGPL-3.0に基づき公開しています）</p>
+</footer>
+<script>
+let DATA=[], cur=0, mode='easy';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const srcLabel=(url,what)=>{const pdf=/\.pdf($|[?#])/i.test(url||'');return what+'を仙台市議会公式サイトで確認する（外部リンク'+(pdf?'・PDF':'')+'・新しいタブで開きます）';};
+const itemText=i=>typeof i==='string'?i:(i?.title||i?.text||i?.item||i?.question||'');
+async function load(){
+  const res=await fetch('/api/data');
+  if(!res.ok) throw new Error('api '+res.status);
+  const payload=await res.json();
+  DATA=payload.sessions||[];
+  cur=Math.max(0,DATA.length-1);
+  populateQTypes();
+  const billKey=new URLSearchParams(location.search).get('bill');
+  if(billKey && renderBillDetail(billKey)){document.getElementById('detailTitle')?.focus();return;}
+  renderTabs(); render();
+}
+function populateQTypes(){
+  const types=[...new Set(DATA.flatMap(d=>(d.questions||[]).map(x=>x.type).filter(Boolean)))];
+  if(!types.length) return;
+  const sel=$('qtype'), curVal=sel.value;
+  sel.innerHTML='<option value="">質問すべて</option>'+types.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  sel.value=types.includes(curVal)?curVal:'';
+}
+function billUrl(session,b){return '?bill='+encodeURIComponent((session.slug||'')+'--'+(b.number||''));}
+function renderBillDetail(key){
+  const sep=key.indexOf('--'); if(sep<0) return false;
+  const slug=key.slice(0,sep), number=key.slice(sep+2);
+  for(const d of DATA){
+    if(d.session.slug!==slug) continue;
+    const b=(d.bills||[]).find(x=>x.number===number);
+    if(!b) continue;
+    const s=d.session, hard=b.summary_hard||b.detail_hard;
+    document.title=(b.number?b.number+' ':'')+b.title+' | みらい議会＠仙台市';
+    $('listView').style.display='none';
+    $('billDetail').innerHTML=`<p><a class="backlink" href="./">← 議案一覧に戻る</a></p>
+    <article class="card detail">
+    <p class="meta">${esc(s.name)}${s.start?'（'+esc(s.start)+(s.end?' 〜 '+esc(s.end):'')+'）':''}</p>
+    <h1 tabindex="-1" id="detailTitle">${esc(b.number?b.number+' ':'')}${esc(b.title)}</h1>
+    <p>${b.category?`<span class="badge">分類：${esc(b.category)}</span>`:''}${b.result?`<span class="badge result">審議結果：${esc(b.result)}</span>`:''}</p>
+    ${b.summary_easy?`<h2>やさしい版</h2><p>${esc(b.summary_easy)}</p>`:''}
+    ${hard?`<h2>詳しい版</h2><p>${esc(hard)}</p>`:'<p class="meta">詳しい版は準備中です。</p>'}
+    ${b.source_url?`<p class="meta">出典：<a href="${esc(b.source_url)}" target="_blank" rel="noopener">${esc(srcLabel(b.source_url,(b.number?b.number+' ':'')+b.title))}</a></p>`:''}
+    </article>`;
+    return true;
+  }
+  $('billDetail').innerHTML='<p class="note">指定された議案が見つかりませんでした。<a href="./">議案一覧に戻る</a></p>';
+  $('listView').style.display='none';
+  return true;
+}
+function renderTabs(){
+  $('sessionTabs').innerHTML=DATA.map((d,i)=>`<button role="tab" id="sessionTab${i}" aria-selected="${i===cur}" aria-controls="sessionPanel" tabindex="${i===cur?'0':'-1'}" data-i="${i}">${esc(d.session.name)}</button>`).join('');
+  const tabBtns=[...document.querySelectorAll('#sessionTabs button')];
+  tabBtns.forEach((b,i)=>{
+    b.onclick=()=>{cur=+b.dataset.i;renderTabs();render();document.getElementById('sessionTab'+cur)?.focus();};
+    b.onkeydown=e=>{
+      let n=null;
+      if(e.key==='ArrowRight') n=(i+1)%tabBtns.length;
+      else if(e.key==='ArrowLeft') n=(i-1+tabBtns.length)%tabBtns.length;
+      else if(e.key==='Home') n=0;
+      else if(e.key==='End') n=tabBtns.length-1;
+      if(n!==null){e.preventDefault();cur=n;renderTabs();render();document.getElementById('sessionTab'+cur)?.focus();}
+    };
+  });
+}
+function render(){
+  const d=DATA[cur];
+  if(!d){
+    $('sessionNote').innerHTML='<p class="note">掲載データは準備中です。</p>';
+    $('billCount').textContent='議案・審議結果 0件を表示しています';
+    $('bills').innerHTML='<p>該当する議案がありません。</p>';
+    $('qCount').textContent='質問 0人・0項目を表示しています';
+    $('questions').innerHTML='<p>該当する質問がありません。公式資料が未公表の場合は、公表後に追加します。</p>';
+    return;
+  }
+  $('sessionPanel').setAttribute('aria-labelledby','sessionTab'+cur);
+  const kw=$('q').value.trim(), qt=$('qtype').value;
+  const s=d.session;
+  $('sessionNote').innerHTML=`<p class="note">${esc(s.name)}${s.start?'（'+esc(s.start)+(s.end?' 〜 '+esc(s.end):'')+'）':''}${s.note?' '+esc(s.note):''}</p>`;
+  const bills=(d.bills||[]).filter(b=>!kw||JSON.stringify(b).includes(kw));
+  $('billCount').textContent=`議案・審議結果 ${bills.length}件を表示しています`;
+  $('bills').innerHTML=bills.length?bills.map(b=>{
+    const hard=b.summary_hard||b.detail_hard;
+    const body=(mode==='hard'&&hard)?hard:(b.summary_easy||b.summary||'');
+    const fb=(mode==='hard'&&!hard)?'<p class="meta">詳しい版は準備中のため、やさしい版を表示しています。</p>':'';
+    return `<article class="card"><h3><a href="${esc(billUrl(s,b))}">${esc(b.number?b.number+' ':'')}${esc(b.title)}</a></h3>
+    <p>${b.category?`<span class="badge">分類：${esc(b.category)}</span>`:''}${b.result?`<span class="badge result">審議結果：${esc(b.result)}</span>`:''}</p>
+    ${body?`<p>${esc(body)}</p>`:''}${fb}
+    <p class="meta"><a href="${esc(billUrl(s,b))}">${esc((b.number?b.number+' ':'')+b.title)}のページを開く</a>${b.source_url?`　<a href="${esc(b.source_url)}" target="_blank" rel="noopener">${esc(srcLabel(b.source_url,(b.number?b.number+' ':'')+b.title))}</a>`:''}</p></article>`;
+  }).join(''):'<p>該当する議案がありません。</p>';
+  const qs=(d.questions||[]).filter(x=>(!qt||x.type===qt)&&(!kw||JSON.stringify(x).includes(kw)));
+  const items=qs.reduce((a,x)=>a+(x.items||[]).length,0);
+  $('qCount').textContent=`質問 ${qs.length}人・${items}項目を表示しています`;
+  $('questions').innerHTML=qs.length?qs.map(x=>`<article class="card">
+    <h3>${esc(x.member)}${x.faction?'（'+esc(x.faction)+'）':''}</h3>
+    <p><span class="badge">${esc(x.type||'質問')}</span>${x.date?`<span class="meta">${esc(x.date)}</span>`:''}</p>
+    <ul class="items">${(x.items||[]).map(i=>`<li>${esc(itemText(i))}</li>`).join('')}</ul>
+    ${x.source_url?`<p class="meta"><a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(srcLabel(x.source_url,x.member+'議員の'+(x.type||'質問')))}</a></p>`:''}</article>`).join('')
+    :'<p>該当する質問がありません。公式資料が未公表の場合は、公表後に追加します。</p>';
+}
+$('modeEasy').onclick=()=>{mode='easy';$('modeEasy').setAttribute('aria-pressed','true');$('modeHard').setAttribute('aria-pressed','false');render();};
+$('modeHard').onclick=()=>{mode='hard';$('modeHard').setAttribute('aria-pressed','true');$('modeEasy').setAttribute('aria-pressed','false');render();};
+$('q').oninput=render; $('qtype').onchange=render;
+load().catch(e=>{document.querySelector('main').insertAdjacentHTML('beforeend','<p class="note">データの読み込みに失敗しました。</p>');});
+</script>
+</body>
+</html>
